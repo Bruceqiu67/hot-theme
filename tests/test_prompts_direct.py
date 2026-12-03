@@ -19,13 +19,20 @@ from core.ai_validators import (
     validate_theme_analysis,
 )
 
-API_KEY = "sk-your-deepseek-api-key"
-BASE_URL = "https://api.deepseek.com"
-MODEL = "deepseek-v4-flash"
-client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
+
+
+def _get_client():
+    if not API_KEY:
+        raise RuntimeError("请先设置环境变量 DEEPSEEK_API_KEY")
+    return OpenAI(api_key=API_KEY, base_url=BASE_URL)
+
 
 def call_llm(system_prompt, user_content, temperature=0.6, max_tokens=4096):
     """Call LLM and extract JSON from response"""
+    client = _get_client()
     response = client.chat.completions.create(
         model=MODEL,
         messages=[

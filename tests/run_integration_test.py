@@ -4,9 +4,9 @@
 import sys, json, time, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-API_KEY = "sk-your-deepseek-api-key"
-BASE_URL = "https://api.deepseek.com"
-MODEL = "deepseek-v4-flash"
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
 
 def test_theme_analysis_hbm():
     print('\n' + '='*60)
